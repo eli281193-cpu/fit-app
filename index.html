@@ -1051,22 +1051,14 @@ function handleGoogleCredential(response) {
 }
 
 function handleGuestSignIn() {
-  const name = prompt('הכנס את שמך', '');
-  if (name === null) return; // user cancelled
-  const trimmed = name.trim();
-  if (!trimmed) {
-    document.getElementById('loginError').textContent = 'יש להכניס שם כדי להמשיך.';
-    return;
-  }
-  document.getElementById('loginError').textContent = '';
   const guestUser = {
-    id: 'guest_' + trimmed.toLowerCase().replace(/\s+/g, '_') + '_' + Math.random().toString(36).slice(2, 7),
-    name: trimmed,
-    email: trimmed + '@guest',
+    id: 'guest_' + Math.random().toString(36).slice(2, 9),
+    name: 'אורח',
+    email: 'guest@guest',
     picture: null,
     isGuest: true,
   };
-  localStorage.setItem('fitapp_guest_name', trimmed);
+  localStorage.setItem('fitapp_guest_name', 'אורח');
   onLoginSuccess(guestUser);
 }
 
@@ -1113,13 +1105,13 @@ window.addEventListener('load', () => {
       showMainApp();
     } catch(e) { localStorage.removeItem('fitapp_user'); }
   } else {
-    // Check for saved guest name and auto-login as guest
+    // Check for saved guest session and auto-login
     const guestName = localStorage.getItem('fitapp_guest_name');
     if (guestName) {
       const guestUser = {
-        id: 'guest_' + guestName.toLowerCase().replace(/\s+/g, '_'),
-        name: guestName,
-        email: guestName + '@guest',
+        id: 'guest_auto',
+        name: 'אורח',
+        email: 'guest@guest',
         picture: null,
         isGuest: true,
       };
