@@ -917,10 +917,10 @@ const WORKOUTS_TABLE = 'workouts';
 // =====================================================
 // SUPABASE CLIENT
 // =====================================================
-let supabase = null;
+let supabaseClient = null;
 try {
   if (SUPABASE_URL !== 'https://your-project-id.supabase.co') {
-    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   }
 } catch(e) {
   console.warn('Supabase init failed:', e);
@@ -1615,9 +1615,9 @@ async function saveWorkout() {
   };
 
   let saved = false;
-  if (supabase) {
+  if (supabaseClient) {
     try {
-      const { error } = await supabase.from(WORKOUTS_TABLE).insert(workout);
+      const { error } = await supabaseClient.from(WORKOUTS_TABLE).insert(workout);
       if (error) throw error;
       saved = true;
     } catch(e) {
@@ -1677,10 +1677,10 @@ async function loadLeaderboard() {
 
   let rows = [];
 
-  if (supabase) {
+  if (supabaseClient) {
     try {
       const { start, end } = getCurrentWeekRange();
-      const { data, error } = await supabase
+      const { data, error } = await supabaseClient
         .from(WORKOUTS_TABLE)
         .select('user_id, user_name, reps')
         .gte('worked_out_at', start.toISOString())
@@ -1765,11 +1765,11 @@ async function loadHistory() {
 
   let workouts = [];
 
-  if (supabase && currentUser) {
+  if (supabaseClient && currentUser) {
     try {
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-      const { data, error } = await supabase
+      const { data, error } = await supabaseClient
         .from(WORKOUTS_TABLE)
         .select('*')
         .eq('user_id', currentUser.id)
